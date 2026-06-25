@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospital Management System</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:#f4f8fb;
+}
+
+/* LOGIN PAGE */
+
+.login-container{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#0f62fe,#38bdf8);
+}
+
+.login-box{
+background:white;
+padding:40px;
+width:350px;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+text-align:center;
+}
+
+.logo{
+width:90px;
+height:90px;
+background:#0f62fe;
+border-radius:50%;
+margin:auto;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:40px;
+color:white;
+margin-bottom:15px;
+}
+
+.login-box h2{
+color:#0f62fe;
+margin-bottom:25px;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:8px;
+border:1px solid #ccc;
+font-size:16px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#0f62fe;
+border:none;
+color:white;
+font-size:18px;
+border-radius:8px;
+cursor:pointer;
+margin-top:15px;
+}
+
+button:hover{
+background:#0043ce;
+}
+
+.error{
+color:red;
+margin-top:10px;
+}
+
+/* DASHBOARD */
+
+.dashboard{
+display:none;
+}
+
+header{
+background:#0f62fe;
+color:white;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+header h1{
+font-size:28px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+font-weight:bold;
+}
+
+.hero{
+padding:60px;
+text-align:center;
+background:white;
+}
+
+.hero h2{
+font-size:40px;
+color:#0f62fe;
+margin-bottom:20px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+padding:40px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 4px 10px rgba(0,0,0,.15);
+text-align:center;
+}
+
+.card h3{
+color:#0f62fe;
+margin-bottom:10px;
+}
+
+footer{
+background:#0f62fe;
+color:white;
+text-align:center;
+padding:15px;
+margin-top:30px;
+}
+</style>
+
+</head>
+<body>
+
+<!-- LOGIN -->
+
+<div class="login-container" id="loginPage">
+
+<div class="login-box">
+
+<div class="logo">🏥</div>
+
+<h2>Hospital Management System</h2>
+
+<input type="text" id="username" placeholder="Username">
+
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<p class="error" id="error"></p>
+
+</div>
+
+</div>
+
+<!-- DASHBOARD -->
+
+<div class="dashboard" id="dashboard">
+
+<header>
+
+<h1>🏥 MedCare Hospital</h1>
+
+<nav>
+
+<a href="#">Home</a>
+
+<a href="#">Patients</a>
+
+<a href="#">Doctors</a>
+
+<a href="#">Appointments</a>
+
+<a href="#">Billing</a>
+
+<a href="#" onclick="logout()">Logout</a>
+
+</nav>
+
+</header>
+
+<section class="hero">
+
+<h2>Welcome to Hospital Management System</h2>
+
+<p>Manage patients, appointments, billing and staff efficiently.</p>
+
+</section>
+
+<section class="cards">
+
+<div class="card">
+
+<h3>👨‍⚕ Doctors</h3>
+
+<p>45 Doctors Available</p>
+
+</div>
+
+<div class="card">
+
+<h3>🧑 Patients</h3>
+
+<p>560 Registered Patients</p>
+
+</div>
+
+<div class="card">
+
+<h3>📅 Appointments</h3>
+
+<p>128 Today's Appointments</p>
+
+</div>
+
+<div class="card">
+
+<h3>💊 Pharmacy</h3>
+
+<p>Medicine Inventory Management</p>
+
+</div>
+
+<div class="card">
+
+<h3>🩺 Laboratory</h3>
+
+<p>Lab Reports & Tests</p>
+
+</div>
+
+<div class="card">
+
+<h3>💰 Billing</h3>
+
+<p>Billing & Payment Records</p>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Hospital Management System
+
+</footer>
+
+</div>
+
+<script>
+
+function login(){
+
+let user=document.getElementById("username").value;
+
+let pass=document.getElementById("password").value;
+
+if(user==="admin" && pass==="1234"){
+
+document.getElementById("loginPage").style.display="none";
+
+document.getElementById("dashboard").style.display="block";
+
+}
+else{
+
+document.getElementById("error").innerHTML="Invalid Username or Password";
+
+}
+
+}
+
+function logout(){
+
+document.getElementById("dashboard").style.display="none";
+
+document.getElementById("loginPage").style.display="flex";
+
+document.getElementById("username").value="";
+
+document.getElementById("password").value="";
+
+document.getElementById("error").innerHTML="";
+
+}
+
+</script>
+
+</body>
+</html>
